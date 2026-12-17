@@ -1,4 +1,5 @@
 public class Product {
+    private static int nextId = 1;
     private final int id;
     private String name;
     private double price;
@@ -6,7 +7,7 @@ public class Product {
     private boolean active;
 
     public Product(String name, double price, int quantity) {
-        this.id = 0;
+        this.id = nextId++;
         this.name = name;
         this.price = price;
         this.quantity = quantity;
