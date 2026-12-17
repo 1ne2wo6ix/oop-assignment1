@@ -45,6 +45,35 @@ public class Store {
         return null;
     }
 
+    public double averagePrice() {
+        if (isEmpty()) {
+            return 0;
+        }
+        double sum = 0;
+        for (int i = 0; i < size; i++) {
+            sum += products[i].getPrice();
+        }
+        return sum / size;
+    }
+
+    public Product[] getAvailableProducts() {
+        int count = 0;
+        for (int i = 0; i < size; i++) {
+            if (products[i].isAvailable()) {
+                count++;
+            }
+        }
+        Product[] result = new Product[count];
+        int index = 0;
+        for (int i = 0; i < size; i++) {
+            if (products[i].isAvailable()) {
+                result[index] = products[i];
+                index++;
+            }
+        }
+        return result;
+    }
+
     public int getSize() {
         return size;
     }
