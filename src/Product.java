@@ -64,4 +64,45 @@ public class Product {
         validatePrice(price);
         this.price = price;
     }
+
+    public void sell(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        if (!active) {
+            throw new IllegalArgumentException("Product is discontinued");
+        }
+        if (amount > quantity) {
+            throw new IllegalArgumentException("Not enough items in stock");
+        }
+        quantity -= amount;
+    }
+
+    public void restock(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        if (!active) {
+            throw new IllegalArgumentException("Product is discontinued");
+        }
+        if (amount > Integer.MAX_VALUE - quantity) {
+            throw new IllegalArgumentException("Quantity would be too large");
+        }
+        quantity += amount;
+    }
+
+    public void applyDiscount(double percent) {
+        if (!(percent >= 0 && percent < 100)) {
+            throw new IllegalArgumentException("Discount must be from 0 to less than 100");
+        }
+        setPrice(price * (100 - percent) / 100);
+    }
+
+    public void discontinue() {
+        active = false;
+    }
+
+    public boolean isAvailable() {
+        return active && quantity > 0;
+    }
 }
